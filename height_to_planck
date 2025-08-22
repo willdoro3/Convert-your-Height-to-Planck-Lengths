@@ -1,0 +1,139 @@
+# Program that converts your height (ft/in OR m) to the Planck Length
+import time
+
+# Function to convert ft/in to meters
+def feet_to_meters(feet, inches=0):
+    # 1 foot = 12 inches
+    num_inches = (feet * 12) + inches
+    
+    # 1 inch = 0.0254 meters
+    meters = num_inches * 0.0254
+    
+    return meters
+
+# Function to convert your height in meters to the Planck Length
+def planck():
+    
+    # 1 Planck Length = 1.616255e-35 meters
+    planck_length = 1.616255e-35
+    
+    while True: # Lets you select your unit of measurement
+        unit = input('\nDo you want to enter your height in feet/inches (f) or meters (m)? ').lower()
+        
+        if unit == 'm': # Meters selected
+            while True:
+                try:
+                    height_m = float(input('\nEnter your height in meters: '))
+                except ValueError:
+                    print('\nInvalid Input.')
+                    continue
+                    
+                planck_height = height_m / planck_length # Calculates height in meters to the Planck Length
+                print('\nCalculating your height into Planck Lengths...')
+                time.sleep(3)
+                print(f'\nYou are {height_m} meters tall.')
+                print(f'That means you are {planck_height:.4e} tall in Planck Lengths!') # Gives planck lengths in scientific notation
+                print(f'In standard notation, that is {planck_height:.0f} Planck Lengths!!!!') # Gives planck lengths in standard notation
+                break
+        
+        elif unit == 'f': # Feet selected
+            while True:
+                try:
+                    height_feet = int(input('\nEnter your feet: '))
+                    height_inches = float(input('Enter your inches: '))
+                except ValueError:
+                    print('\nInvalid Input')
+                    continue
+                
+                feet_inches = feet_to_meters(height_feet, height_inches) # Converts your feet/inches to meters using the feet_to_meters function
+                planck_height = feet_inches / planck_length
+                print('\nCalculating your height into Planck Lengths...')
+                time.sleep(3)
+                print(f'\nYou are {height_feet} feet " {height_inches} inches tall.')
+                print(f'That means you are {planck_height:.4e} tall in Planck Lengths!')
+                print(f'In standard notation, that is {planck_height:.0f} Planck Lengths!!!!')
+                break
+        
+        else: # If neither f nor m are entered
+            print('\nInvalid Input')
+            continue
+        
+        while True: # Lets user enter a new height
+            go_back = input('\nWould you like to calculate another height (y) or go back to the main menu (n)? ').lower()            
+            if go_back == 'y':
+                break
+            elif go_back == 'n':
+                print('\nGoing back to the main menu...\n')
+                time.sleep(1)
+                main_menu()
+            else:
+                print('\nInvalid Input')
+                continue
+
+# Function that describes what the Planck Length is
+def what_is_planck():
+    planck_explained = """
+🔎 The Planck Length
+
+The Planck length is about 0.000000000000000000000000000000000016 meters.
+That’s 1.6 × 10⁻³⁵ meters.
+
+It’s so small that it makes atoms (about 10⁻¹⁰ meters) look huge in comparison.
+
+In fact, if an atom were the size of the observable universe, the Planck length would be about the size of a tree inside it.
+
+⚛️ Why it Matters
+
+Physicists think it’s the smallest meaningful unit of length in nature.
+
+Below this scale, our current physics (like relativity and quantum mechanics) stops working properly.
+
+It’s kind of like the "pixel size" of the universe — you can’t zoom in any further, because space itself may be “quantized” at that level.
+
+🏗️ Analogy
+
+Imagine:
+
+A grain of sand compared to the entire Earth.
+
+Now shrink that ratio many trillions of times smaller — that’s still way bigger than the ratio between an atom and the Planck length.
+
+🤯 Mind-Blowing Fact:
+
+The Planck Length is so small, that the average human's size is closer to the size of the OBSERVABLE UNIVERSE than it is to the Planck Length!!!!
+
+"""
+    print(planck_explained)
+    input('\nPress ENTER to go back to the main menu\n')
+    time.sleep(1)
+    main_menu()
+
+# Main Menu Function
+def main_menu():
+    
+    print('Welcome to the Planck Calculator')
+    choices = ['Calculate your Height to Planck Lengths', 'What is the Planck Length?', 'Quit']
+    for index, choice in enumerate(choices, start = 1):
+        print(f'{index}. {choice}')
+    
+    while True:
+        try:
+            choice = int(input('\nWhat would you like to explore today (1-3)? '))
+        except ValueError:
+            print('\nInvalid Input')
+            continue
+        
+        if choice == 1:
+            planck()
+        elif choice == 2:
+            what_is_planck()
+        elif choice == 3:
+            print('\nGoodbye!')
+            time.sleep(1)
+            exit()
+        else:
+            print('\nInvalid Input')
+            continue
+
+# Runs the whole program by calling main_menu()
+main_menu()
